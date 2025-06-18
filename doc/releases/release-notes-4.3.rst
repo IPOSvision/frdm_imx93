@@ -266,13 +266,13 @@ New APIs and options
 
   * :c:func:`sys_count_bits`
 
-* Video
-
-  * :c:member:`video_format.size` field
-
 * Task Watchdog
 
   * :kconfig:option:`CONFIG_TASK_WDT_DUMMY`
+
+* Video
+
+  * :c:member:`video_format.size` field
 
 .. zephyr-keep-sorted-stop
 

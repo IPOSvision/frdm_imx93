@@ -615,3 +615,8 @@ static DEVICE_API(adc, iadc_api) = {
 			      &iadc_config_##n, POST_KERNEL, CONFIG_ADC_INIT_PRIORITY, &iadc_api);
 
 DT_INST_FOREACH_STATUS_OKAY(IADC_INIT)
+
+/* For compatibility with the old gecko iadc compatible */
+#undef DT_DRV_COMPAT
+#define DT_DRV_COMPAT silabs_gecko_iadc
+DT_INST_FOREACH_STATUS_OKAY(IADC_INIT)

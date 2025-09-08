@@ -46,8 +46,6 @@
 			pinmux = <I2S0_O_WS_GPIO34>,
 				 <I2S0_O_BCK_GPIO33>,
 				 <I2S0_O_SD_GPIO32>,
-				 <I2S0_I_WS_GPIO35>,
-				 <I2S0_I_BCK_GPIO36>,
 				 <I2S0_I_SD_GPIO39>;
 		};
 	};
@@ -57,8 +55,6 @@
 			pinmux = <I2S1_O_WS_GPIO17>,
 				 <I2S1_O_BCK_GPIO16>,
 				 <I2S1_O_SD_GPIO4>,
-				 <I2S1_I_WS_GPIO2>,
-				 <I2S1_I_BCK_GPIO13>,
 				 <I2S1_I_SD_GPIO12>;
 		};
 	};

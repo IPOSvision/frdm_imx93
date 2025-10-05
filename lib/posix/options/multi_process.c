@@ -6,6 +6,12 @@
 
 #include <unistd.h>
 
+#if !defined(_PID_T_DECLARED) && !defined(__pid_t_defined)
+typedef int pid_t;
+#define _PID_T_DECLARED
+#define __pid_t_defined
+#endif
+
 pid_t getpid(void)
 {
 	/*
@@ -21,6 +27,7 @@ pid_t getpid(void)
 
 	return 42;
 }
-#ifdef CONFIG_POSIX_MULTI_PROCESS_ALIAS_GETPID
+#if 0
+/* #ifdef CONFIG_POSIX_MULTI_PROCESS_ALIAS_GETPID */
 FUNC_ALIAS(getpid, _getpid, pid_t);
 #endif /* CONFIG_POSIX_MULTI_PROCESS_ALIAS_GETPID */

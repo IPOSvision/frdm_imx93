@@ -13,4 +13,16 @@ config REBOOT
 	depends on DT_HAS_LITEX_SOC_CONTROLLER_ENABLED
 	default y
 
+# Workaround for not being able to have commas in macro arguments.
+DT_CHOSEN_Z_FLASH := zephyr,flash
+DT_COMPAT_JEDEC_SPI_NOR := jedec,spi-nor
+DT_CHOSEN_FLASH_NODE := $(dt_chosen_path,$(DT_CHOSEN_Z_FLASH))
+DT_CHOSEN_FLASH_PARENT := $(dt_node_parent,$(DT_CHOSEN_FLASH_NODE))
+
+config FLASH_SIZE
+	default $(dt_node_reg_size_int,$(DT_CHOSEN_FLASH_PARENT),9,K) if (XIP && $(dt_chosen_has_compat,$(DT_CHOSEN_Z_FLASH),$(DT_COMPAT_JEDEC_SPI_NOR)))
+
+config FLASH_BASE_ADDRESS
+	default $(dt_node_reg_addr_hex,$(DT_CHOSEN_FLASH_PARENT),9) if (XIP && $(dt_chosen_has_compat,$(DT_CHOSEN_Z_FLASH),$(DT_COMPAT_JEDEC_SPI_NOR)))
+
 endif # SOC_LITEX_VEXRISCV

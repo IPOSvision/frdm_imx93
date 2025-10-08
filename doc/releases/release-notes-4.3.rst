@@ -270,6 +270,10 @@ New APIs and options
 
   * :kconfig:option:`CONFIG_TASK_WDT_DUMMY`
 
+* Video
+
+  * :c:member:`video_format.size` field
+
 .. zephyr-keep-sorted-stop
 
 New Boards

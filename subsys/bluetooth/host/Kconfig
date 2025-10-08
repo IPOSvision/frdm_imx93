@@ -404,6 +404,13 @@ config BT_AUTO_PHY_UPDATE
 	  but want to rely on the remote device to initiate the procedure at its
 	  discretion or want to initiate manually.
 
+config BT_AUTO_PHY_ON_PERIPHERAL
+	bool "Auto-update PHY on peripheral"
+	depends on BT_PERIPHERAL && BT_AUTO_PHY_UPDATE
+	help
+	  Enable this if you want the PHY update procedure to be automatically
+	  initiated for peripheral role.
+
 config BT_USER_DATA_LEN_UPDATE
 	bool "User control of Data Length Update Procedure"
 	depends on BT_DATA_LEN_UPDATE

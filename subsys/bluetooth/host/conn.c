@@ -1740,6 +1740,19 @@ static bool can_initiate_feature_exchange(struct bt_conn *conn)
 	return BT_FEAT_LE_PER_INIT_FEAT_XCHG(bt_dev.le.features);
 }
 
+static bool do_phy_update(struct bt_conn *conn)
+{
+	if (!IS_ENABLED(CONFIG_BT_AUTO_PHY_UPDATE) || !BT_FEAT_LE_PHY_2M(bt_dev.le.features)) {
+		return false;
+	}
+
+	if (IS_ENABLED(CONFIG_BT_CENTRAL) && conn->role == BT_HCI_ROLE_CENTRAL) {
+		return true;
+	}
+
+	return IS_ENABLED(CONFIG_BT_AUTO_PHY_ON_PERIPHERAL);
+}
+
 static void perform_auto_initiated_procedures(struct bt_conn *conn, void *unused)
 {
 	int err;
@@ -1783,8 +1796,7 @@ static void perform_auto_initiated_procedures(struct bt_conn *conn, void *unused
 		}
 	}
 
-	if (IS_ENABLED(CONFIG_BT_AUTO_PHY_UPDATE) && BT_FEAT_LE_PHY_2M(bt_dev.le.features) &&
-	    !uses_symmetric_2mbit_phy(conn)) {
+	if (do_phy_update(conn) && !uses_symmetric_2mbit_phy(conn)) {
 		err = bt_le_set_phy(conn, 0U, BT_HCI_LE_PHY_PREFER_2M, BT_HCI_LE_PHY_PREFER_2M,
 				    BT_HCI_LE_PHY_CODED_ANY);
 		if (err) {

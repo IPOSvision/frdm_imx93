@@ -135,6 +135,10 @@ Bluetooth
 * :c:struct:`bt_conn_le_cs_config` now reports both the main and sub mode as a single parameter.
 * :c:struct:`bt_conn_le_cs_main_mode` and :c:struct:`bt_conn_le_cs_sub_mode` have been replaced
   with :c:struct:`bt_conn_le_cs_mode`.
+* :kconfig:option:`CONFIG_BT_AUTO_PHY_UPDATE` now only enables automatic PHY update for central
+  role connections by default. To enable automatic PHY update also for peripheral
+  role connections, there's :kconfig:option:`CONFIG_BT_AUTO_PHY_ON_PERIPHERAL` that should be
+  enabled.
 
 Bluetooth Controller
 ====================

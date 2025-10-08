@@ -118,6 +118,7 @@ static int video_renesas_ra_ceu_get_format(const struct device *dev, struct vide
 	}
 
 	fmt->pitch = fmt->width * video_bits_per_pixel(fmt->pixelformat) / BITS_PER_BYTE;
+	fmt->size = fmt->pitch * fmt->height;
 
 	return 0;
 }
@@ -170,6 +171,7 @@ static int video_renesas_ra_ceu_set_format(const struct device *dev, struct vide
 	}
 
 	fmt->pitch = fmt->width * video_bits_per_pixel(fmt->pixelformat) / BITS_PER_BYTE;
+	fmt->size = fmt->pitch * fmt->height;
 
 	memcpy(&data->fmt, fmt, sizeof(struct video_format));
 
@@ -181,8 +183,6 @@ static int video_renesas_ra_ceu_get_caps(const struct device *dev, struct video_
 	const struct video_renesas_ra_ceu_config *config = dev->config;
 
 	caps->min_vbuf_count = 1;
-	caps->min_line_count = LINE_COUNT_HEIGHT;
-	caps->max_line_count = LINE_COUNT_HEIGHT;
 
 	return video_get_caps(config->source_dev, caps);
 }

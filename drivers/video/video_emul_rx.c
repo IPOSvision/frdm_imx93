@@ -68,6 +68,8 @@ static int emul_rx_set_fmt(const struct device *const dev, struct video_format *
 
 	/* Cache the format selected locally to use it for getting the size of the buffer  */
 	fmt->pitch = fmt->width * video_bits_per_pixel(fmt->pixelformat) / BITS_PER_BYTE;
+	fmt->size = fmt->pitch * fmt->height;
+
 	data->fmt = *fmt;
 
 	return 0;

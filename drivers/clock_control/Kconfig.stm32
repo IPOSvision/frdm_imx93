@@ -22,13 +22,10 @@ menuconfig CLOCK_CONTROL_STM32_CUBE
 
 if CLOCK_CONTROL_STM32_CUBE
 
-DT_STM32_HSE_CLOCK := $(dt_nodelabel_path,clk_hse)
-DT_STM32_HSE_CLOCK_FREQ := $(dt_node_int_prop_int,$(DT_STM32_HSE_CLOCK),clock-frequency)
-
 config CLOCK_STM32_HSE_CLOCK
 	int "HSE clock value"
-	default "$(DT_STM32_HSE_CLOCK_FREQ)" if "$(dt_nodelabel_enabled,clk_hse)"
-	default 8000000
+	depends on $(dt_nodelabel_enabled,clk_hse)
+	default $(dt_nodelabel_int_prop,clk_hse,clock-frequency)
 	help
 	  Value of external high-speed clock (HSE). This symbol could be optionally
 	  configured using device tree by setting "clock-frequency" value of clk_hse

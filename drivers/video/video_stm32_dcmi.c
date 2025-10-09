@@ -195,6 +195,7 @@ static int video_stm32_dcmi_set_fmt(const struct device *dev, struct video_forma
 	}
 
 	fmt->pitch = fmt->width * video_bits_per_pixel(fmt->pixelformat) / BITS_PER_BYTE;
+	fmt->size = fmt->pitch * fmt->height;
 
 	data->fmt = *fmt;
 
@@ -214,6 +215,7 @@ static int video_stm32_dcmi_get_fmt(const struct device *dev, struct video_forma
 	}
 
 	fmt->pitch = fmt->width * video_bits_per_pixel(fmt->pixelformat) / BITS_PER_BYTE;
+	fmt->size = fmt->pitch * fmt->height;
 
 	data->fmt = *fmt;
 
@@ -308,9 +310,6 @@ static int video_stm32_dcmi_get_caps(const struct device *dev, struct video_caps
 
 	/* 2 buffers are needed for DCMI_MODE_CONTINUOUS */
 	caps->min_vbuf_count = 2;
-
-	/* DCMI produces full frames */
-	caps->min_line_count = caps->max_line_count = LINE_COUNT_HEIGHT;
 
 	/* Forward the message to the sensor device */
 	return video_get_caps(config->sensor_dev, caps);

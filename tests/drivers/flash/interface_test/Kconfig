@@ -1,0 +1,15 @@
+#
+# Copyright 2025 NXP
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+config TEST_RANDOM_SEEK_PATTERN_AMOUNT
+	int "Perform amount of random-seek-pattern tests"
+	default 2000
+
+config TEST_SEQUENTIAL_READ_PATTERN_AMOUNT
+	int "Perform amount of sequential-read-pattern tests"
+	default 100
+
+source "Kconfig.zephyr"
